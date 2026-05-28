@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF MAX PANEL PRO | X EL SHARK</title>
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --card: #12121a;
+            --gold: #ffd700;
+            --red: #ff3333;
+            --green: #00ff41;
+            --blue: #00aaff;
+            --purple: #b300ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: #fff;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(ellipse at top, rgba(255,215,0,0.1), transparent 50%),
+                radial-gradient(ellipse at bottom, rgba(255,51,51,0.1), transparent 50%);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #1a1a2e, #0d0d1a);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.2), transparent);
+            animation: headerShine 3s infinite;
+        }
+
+        @keyframes headerShine {
+            0%, 100% { left: -100%; }
+            50% { left: 100%; }
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(135deg, var(--gold), #ff8c00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none;
+            animation: titleGlow 2s infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .header .subtitle {
+            color: #ff8c00;
+            font-size: 0.9em;
+            letter-spacing: 3px;
+        }
+
+        /* ===== LOGIN SECTION ===== */
+        .login-container {
+            max-width: 450px;
+            margin: 50px auto;
+            padding: 30px;
+            background: var(--card);
+            border-radius: 20px;
+            border: 1px solid #222;
+            box-shadow: 0 0 40px rgba(255,215,0,0.1);
+        }
+
+        .login-container h2 {
+            text-align: center;
+            color: var(--gold);
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 14px 18px;
+            background: #0a0a0f;
+            border: 2px solid #222;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1em;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(255,215,0,0.2);
+        }
+
+        .input-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23ffd700' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+        }
+
+        .input-group select option {
+            background: #12121a;
+            color: #fff;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #ff8c00, #ffd700);
+            color: #000;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.4);
+        }
+
+        .btn-login:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== DASHBOARD ===== */
+        .dashboard {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: none;
+        }
+
+        .dashboard.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== STATS CARDS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #222;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 40px rgba(255,215,0,0.1);
+        }
+
+        .stat-card .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .value {
+            font-size: 2em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold), #ff8c00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-card .label {
+            color: #888;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+
+        /* ===== FEATURE PANELS ===== */
+        .panel-title {
+            font-size: 1.5em;
+            color: var(--gold);
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #222;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .feature-card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid #222;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .feature-card.activated {
+            border-color: var(--green) !important;
+            box-shadow: 0 0 20px rgba(0,255,65,0.3) !important;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(0,255,65,0.3); }
+            50% { box-shadow: 0 0 40px rgba(0,255,65,0.6); }
+        }
+
+        .feature-card .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .feature-card .feature-name {
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .feature-card .feature-desc {
+            font-size: 0.8em;
+            color: #888;
+        }
+
+        .feature-card .status-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7em;
+            font-weight: 700;
+            background: #333;
+            color: #888;
+        }
+
+        .feature-card.activated .status-badge {
+            background: var(--green);
+            color: #000;
+        }
+
+        /* ===== SLIDER ===== */
+        .slider-container {
+            margin: 15px 0;
+        }
+
+        .slider-container label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: #ccc;
+            font-size: 0.85em;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 10px;
+            background: #222;
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--gold);
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255,215,0,0.5);
+        }
+
+        /* ===== CONSOLE ===== */
+        .console-box {
+            background: #000;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 15px;
+            height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8em;
+            color: #00ff41;
+            margin-top: 20px;
+        }
+
+        .console-box .log-entry {
+            margin: 3px 0;
+            padding: 3px 0;
+        }
+
+        .console-box .log-success { color: #00ff41; }
+        .console-box .log-error { color: #ff3333; }
+        .console-box .log-warning { color: #ffd700; }
+        .console-box .log-info { color: #00aaff; }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-wrapper {
+            margin: 15px 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.85em;
+            color: #ccc;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #222;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), #ff8c00);
+            border-radius: 10px;
+            transition: width 0.5s;
+            width: 0%;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--gold);
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            animation: modalPop 0.3s;
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal .success-icon {
+            font-size: 5em;
+            animation: bounce 0.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .modal h2 {
+            color: var(--green);
+            margin: 15px 0;
+        }
+
+        .modal p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .modal .btn-close {
+            background: var(--gold);
+            color: #000;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8em; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .features-grid { grid-template-columns: 1fr; }
+            .dashboard { padding: 0 10px; }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+        /* ===== TOAST ===== */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 99999;
+        }
+
+        .toast {
+            background: var(--card);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--green);
+            animation: slideIn 0.3s;
+            min-width: 250px;
+            color: #fff;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        .toast.error { border-left-color: var(--red); }
+        .toast.warning { border-left-color: var(--gold); }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+        <h1>🔥 FREE FIRE MAX PRO PANEL 🔥</h1>
+        <p class="subtitle">⚡ EL SHARK X | ADVANCED GAME TOOL ⚡</p>
+    </div>
+
+    <!-- ===== LOGIN SECTION ===== -->
+    <div class="login-container" id="loginSection">
+        <h2>🔐 LOGIN PANEL</h2>
+        
+        <div class="input-group">
+            <label>📧 EMAIL / USERNAME</label>
+            <input type="text" id="loginEmail" placeholder="Masukkan email atau username">
+        </div>
+        
+        <div class="input-group">
+            <label>🔑 PASSWORD</label>
+            <input type="password" id="loginPassword" placeholder="Masukkan password">
+        </div>
+        
+        <div class="input-group">
+            <label>🌍 SERVER</label>
+            <select id="loginServer">
+                <option value="indonesia">🇮🇩 Indonesia</option>
+                <option value="singapore">🇸🇬 Singapore</option>
+                <option value="malaysia">🇲🇾 Malaysia</option>
+                <option value="thailand">🇹🇭 Thailand</option>
+                <option value="global">🌐 Global</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>🎮 PLATFORM</label>
+            <select id="loginPlatform">
+                <option value="android">📱 Android</option>
+                <option value="ios">🍎 iOS</option>
+                <option value="pc">💻 PC (Emulator)</option>
+            </select>
+        </div>
+        
+        <button class="btn btn-login" onclick="login()">
+            🚀 LOGIN & ACTIVATE
+        </button>
+        
+        <p style="text-align:center;margin-top:15px;color:#666;font-size:0.8em;">
+            ⚠️ Demo Panel - Educational Purpose Only
+        </p>
+    </div>
+
+    <!-- ===== DASHBOARD ===== -->
+    <div class="dashboard" id="dashboard">
+        
+        <!-- STATS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon">💎</div>
+                <div class="value" id="statDiamonds">0</div>
+                <div class="label">Diamonds</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">🏆</div>
+                <div class="value" id="statRank">BRONZE</div>
+                <div class="label">Rank</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">⚔️</div>
+                <div class="value" id="statKD">0.00</div>
+                <div class="label">K/D Ratio</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">🔥</div>
+                <div class="value" id="statWinRate">0%</div>
+                <div class="label">Win Rate</div>
+            </div>
+        </div>
+
+        <!-- ESP & VISUAL -->
+        <h3 class="panel-title">👁️ ESP & VISUAL FEATURES</h3>
+        <div class="features-grid">
+            <div class="feature-card" onclick="toggleFeature(this, 'esp_line')">
+                <div class="feature-icon">📏</div>
+                <div class="feature-name">ESP Line</div>
+                <div class="feature-desc">Garis lurus ke musuh</div>
+                <span class="status-badge">OFF</span>
+            </div>
+            
+            <div class="feature-card" onclick="toggleFeature(this, 'esp_box')">
+                <div class="feature-icon">📦</div>
+                <div class="feature-name">ESP Box</div>
+                <div class="feature-desc">Kotak di sekitar musuh</div>
+                <span class="status-badge">OFF</span>
+            </div>
+            
+            <div class="feature-card" onclick="toggleFeature(this, 'esp_health')">
+                <div class="feature-icon">❤️</div>
+                <div class="feature-name">ESP Health</div>
+                <div class="feature-desc">Lihat HP musuh</div>
+                <span class="status-badge">OFF</span>
+            </div>
+            
+            <div class="feature-card" onclick="toggleFeature(this, 'esp_distance')">
+                <div class="feature-icon">📐</div>
+                <div class="feature-name">ESP Distance</div>
+                <div class="feature-desc">Jarak musuh (meter)</div>
+                <span class="status-badge">OFF</span>
+            </div>
+            
+            <div class="feature-card" onclick="toggleFeature(this, 'esp_name')">
+                <div class="feature-icon">🏷️</div>
+                <div class="feature-name">ESP Name</div>
+                <div class="feature-desc">Nama player musuh</div>
+                <span class="status-badge">OFF</span>
+            </div>
+            
+            <div class="feature-card" onclick="toggleFeature(this, 'esp_weapon')">
+                <div class="feature-icon">🔫</div>
+                <div class="feature-name">ESP Weapon</div>
+                <div class="feature-desc">Senjata yang dipake musuh</div>
+                <span class="status-badge">OFF</span>
+            </div>
+        </div>
+
+        <!-- AIMBOT -->
+        <h3 class="panel-title">🎯 AIMBOT SETTINGS</h3>
+        <div class="features-grid">
+            <div class="feature-card" onclick="toggleFeature(this, 'aimbot')">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-name">Aimbot</div>
+                <div class="feature-desc">Auto aim ke kepala</div>
+                <span class="status-badge">OFF</span>
+            </div>
+            
+            <div class="feature-card" onclick="toggleFeature(this, 'aimbot_silent')">
+                <div class="feature-icon">🤫</div>
+                <div class="feature-name">Silent Aim</div>
+                <div class="feature-desc">Aim tanpa gerakan kamera</div>
+                <span class="status-badge">OFF</span>
+            </div>
+            
+            <div class="feature-card" onclick="toggleFeature(this, 'aimbot_trigger')">
+                <div class="feature-icon">🔫</div>
+                <div class="feature-name">Trigger Bot</div>
+                <div class="feature-desc">Auto tembak saat crosshair di musuh</div>
+                <span class="status-badge">OFF</span>
+            </div>
+        </div>
+
+        <!-- AIMBOT SLIDERS -->
+        <div class="slider-container">
+            <label>AIM FOV <span id="fovValue">90°</span></label>
+            <input type="range" class="slider" min="1" max="360" value="90" oninput="updateFOV(this.value)">
+        </div>
+
+        <div class="slider-container">
+            <label>AIM SMOOTH <span id="smoothValue">50%</span></label>
+            <input type="range" class="slider" min="1" max="100" value="50" oninput="updateSmooth(this.value)">
+        </div>
+
+        <div class="slider-container">
+            <label>AIM BONE <span id="boneValue">HEAD</span></label>
+            <input type="range" class="slider" min="1" max="5" value="1" step="1" oninput="updateBone(this.value)">
+        </div>
+
+        <!-- WEAPON MODS -->
+        <h3 class="panel-title">🔫 WEAPON MODIFICATIONS</h3>
+        <div class="features-grid">
+            <div class="feature-card" onclick="toggleFeature(this, 'no_recoil')">
+                <div class="feature-icon">⬆️</div>
+                <div class="feature-name">No Recoil</div>
+                <div class="feature-desc">Hilangkan recoil senjata</div>
+                <span class="status-badge">OFF</span>
+            </div>
+            
+            <div class="feature-card" onclick="toggleFeature(this, 'no_spread')">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-name">No Spread</div>
+                <div class="feature-desc">Peluru 100% akurat</div>
+                <span class="status-badge">OFF</span>
+            </div>
+            
+            <div class="feature-card" onclick="toggleFeature(this, 'rapid_fire')">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-name">Rapid Fire</div>
+                <div class="feature-desc">Fire rate maksimal</div>
+                <span class="status-badge">OFF</span>
+            </div>
+            
+            <div class="feature-card" onclick="toggleFeature(this, 'infinite_ammo')">
+                <div class="feature-icon">♾️</div>
+                <div class="feature-name">Infinite Ammo</div>
+                <div class="feature-desc">Peluru tak terbatas</div>
+                <span class="status-badge">OFF</span>
+            </div>
+            
+            <div class="feature-card" onclick="toggleFeature(this, 'magic_bullet')">
+                <div class="feature-icon">✨</div>
+                <div class="feature-name">Magic Bullet</div>
+                <div class="feature-desc">Peluru nembus tembok</div>
+                <span class="status-badge">OFF</span>
+            </div>
+            
+            <div class="feature-card" onclick="toggleFeature(this, 'damage_hack')">
+                <div class="feature-icon">💥</div>
+                <div class="feature-name">Damage x5</div>
+                <div class="feature-desc">Damage 5x lipat</div>
+                <span class="status-badge">OFF</span>
+            </div>
+        </div>
+
+        <!-- MOVEMENT -->
+        <h3 class="panel-title">🏃 MOVEMENT HACKS</h3>
+        <div class="features-grid">
+            <div class="feature-card" onclick="toggleFeature(this, 'speed_hack')">
+                <div class="feature-icon">💨</div>
+                <div class="feature-name">Speed Hack</div>
+                <div class="feature-desc">Lari super cepat</div>
+                <span class="status-badge">OFF</span>
+            </div>
+            
+            <div class="feature-card" onclick="toggleFeature(this, 'fly_hack')">
+                <div class="feature-icon">🦅</div>
+                <div class="feature-name">Fly Hack</div>
+                <div class="feature-desc">Terbang di udara</div>
+                <span class="status-badge">OFF</span>
+            </div>
+            
+            <div class="feature-card" onclick="toggleFeature(this, 'jump_hack')">
+                <div class="feature-icon">🦘</div>
+                <div class="feature-name">Super Jump</div>
+                <div class="feature-desc">Lompat 10x lebih tinggi</div>
+                <span class="status-badge">OFF</span>
+            </div>
+            
+            <div class="feature-card" onclick="toggleFeature(this, 'walk_water')">
+                <div class="feature-icon">🌊</div>
+                <div class="feature-name">Walk on Water</div>
+                <div class="feature-desc">Jalan di atas air</div>
+                <span class="status-badge">OFF</span>
+            </div>
+        </div>
+
+        <!-- MISC -->
+        <h3 class="panel-title">🛡️ MISC FEATURES</h3>
+        <div class="features-grid">
+            <div class="feature-card" onclick="toggleFeature(this, 'wallhack')">
+                <div class="feature-icon">🧱</div>
+                <div class="feature-name">Wallhack</div>
+                <div class="feature-desc">Tembus pandang tembok</div>
+                <span class="status-badge">OFF</span>
+            </div>
+            
+            <div class="feature-card" onclick="toggleFeature(this, 'anti_ban')">
+                <div class="feature-icon">🛡️</div>
+                <div class="feature-name">Anti Ban</div>
+                <div class="feature-desc">Proteksi dari banned</div>
+                <span class="status-badge">OFF</span>
+            </div>
+            
+            <div class="feature-card" onclick="toggleFeature(this, 'loot_esp')">
+                <div class="feature-icon">📦</div>
+                <div class="feature-name">Loot ESP</div>
+                <div class="feature-desc">Lihat semua loot item</div>
+                <span class="status-badge">OFF</span>
+            </div>
+            
+            <div class="feature-card" onclick="toggleFeature(this, 'vehicle_esp')">
+                <div class="feature-icon">🚗</div>
+                <div class="feature-name">Vehicle ESP</div>
+                <div class="feature-desc">Lihat semua kendaraan</div>
+                <span class="status-badge">OFF</span>
+            </div>
+        </div>
+
+        <!-- ACTIVATE ALL -->
+        <div style="text-align:center;margin:30px 0;">
+            <button class="btn btn-login" onclick="activateAll()" style="width:auto;padding:15px 50px;">
+                ⚡ ACTIVATE ALL FEATURES ⚡
+            </button>
+            <button class="btn btn-login" onclick="deactivateAll()" style="width:auto;padding:15px 50px;background:#333;color:#fff;margin-left:10px;">
+                🔄 RESET ALL
+            </button>
+        </div>
+
+        <!-- PROGRESS -->
+        <div class="progress-wrapper">
+            <div class="progress-label">
+                <span>INJECTION STATUS</span>
+                <span id="injectPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="injectProgress"></div>
+            </div>
+        </div>
+
+        <!-- CONSOLE -->
+        <div class="console-box" id="console">
+            <div class="log-entry log-info">[FF MAX PANEL] System initialized...</div>
+            <div class="log-entry log-info">[FF MAX PANEL] Waiting for user login...</div>
+        </div>
+
+    </div>
+
+    <!-- ===== SUCCESS MODAL ===== -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <div class="success-icon">✅</div>
+            <h2>FEATURES ACTIVATED!</h2>
+            <p id="modalMessage">All features successfully injected into Free Fire Max!</p>
+            <p style="color:#ffd700;font-size:0.85em;">🎮 Now open your game and enjoy!</p>
+            <button class="btn-close" onclick="closeModal()">OK, GOT IT!</button>
+        </div>
+    </div>
+
+    <!-- ===== TOAST CONTAINER ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ==================== FF MAX PANEL ENGINE ====================
+        
+        // State
+        let isLoggedIn = false;
+        let activeFeatures = {};
+        let userData = {
+            diamonds: 0,
+            rank: 'BRONZE',
+            kd: 0,
+            winRate: 0
+        };
+
+        // ===== TOAST SYSTEM =====
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideIn 0.3s reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ===== CONSOLE LOG =====
+        function consoleLog(message, type = 'info') {
+            const consoleEl = document.getElementById('console');
+            const entry = document.createElement('div');
+            entry.className = `log-entry log-${type}`;
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            consoleEl.appendChild(entry);
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+        }
+
+        // ===== LOGIN =====
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const server = document.getElementById('loginServer').value;
+            const platform = document.getElementById('loginPlatform').value;
+
+            if(!email || !password) {
+                showToast('⚠️ Isi email dan password dulu!', 'warning');
+                return;
+            }
+
+            consoleLog('🔐 Attempting login...', 'warning');
+            consoleLog(`📧 Email: ${email}`, 'info');
+            consoleLog(`🌍 Server: ${server.toUpperCase()}`, 'info');
+            consoleLog(`📱 Platform: ${platform.toUpperCase()}`, 'info');
+
+            // Simulate login
+            setTimeout(() => {
+                isLoggedIn = true;
+                
+                // Random stats
+                userData.diamonds = Math.floor(Math.random() * 50000) + 1000;
+                userData.rank = ['BRONZE','SILVER','GOLD','PLATINUM','DIAMOND','HEROIC','GRANDMASTER'][Math.floor(Math.random()*7)];
+                userData.kd = (Math.random() * 10 + 1).toFixed(2);
+                userData.winRate = Math.floor(Math.random() * 40 + 50);
+
+                // Update stats display
+                document.getElementById('statDiamonds').textContent = userData.diamonds.toLocaleString();
+                document.getElementById('statRank').textContent = userData.rank;
+                document.getElementById('statKD').textContent = userData.kd;
+                document.getElementById('statWinRate').textContent = userData.winRate + '%';
+
+                // Show dashboard
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('dashboard').classList.add('active');
+
+                consoleLog('✅ Login successful!', 'success');
+                consoleLog(`💎 Diamonds: ${userData.diamonds.toLocaleString()}`, 'success');
+                consoleLog(`🏆 Rank: ${userData.rank}`, 'success');
+                consoleLog('🔓 Panel unlocked - Select features to activate', 'info');
+                
+                showToast('✅ Login berhasil! Welcome back!', 'success');
+            }, 1500);
+        }
+
+        // ===== TOGGLE FEATURES =====
+        function toggleFeature(card, featureName) {
+            if(!isLoggedIn) {
+                showToast('⚠️ Login dulu sebelum activate fitur!', 'warning');
+                return;
+            }
+
+            const badge = card.querySelector('.status-badge');
+            
+            if(card.classList.contains('activated')) {
+                // Deactivate
+                card.classList.remove('activated');
+                badge.textContent = 'OFF';
+                delete activeFeatures[featureName];
+                consoleLog(`🔴 ${featureName.toUpperCase()} deactivated`, 'warning');
+                showToast(`${featureName} dinonaktifkan`, 'warning');
+            } else {
+                // Activate
+                card.classList.add('activated');
+                badge.textContent = 'ON';
+                activeFeatures[featureName] = true;
+                consoleLog(`🟢 ${featureName.toUpperCase()} activated!`, 'success');
+                showToast(`${featureName} diaktifkan! ✅`, 'success');
+            }
+
+            updateProgress();
+        }
+
+        // ===== UPDATE PROGRESS =====
+        function updateProgress() {
+            const totalFeatures = document.querySelectorAll('.feature-card').length;
+            const activeCount = Object.keys(activeFeatures).length;
+            const percent = Math.floor((activeCount / totalFeatures) * 100);
+            
+            document.getElementById('injectProgress').style.width = percent + '%';
+            document.getElementById('injectPercent').textContent = percent + '%';
+        }
+
+        // ===== SLIDER HANDLERS =====
+        function updateFOV(value) {
+            document.getElementById('fovValue').textContent = value + '°';
+            consoleLog(`🎯 AIM FOV set to ${value}°`, 'info');
+        }
+
+        function updateSmooth(value) {
+            document.getElementById('smoothValue').textContent = value + '%';
+            consoleLog(`🎯 AIM SMOOTH set to ${value}%`, 'info');
+        }
+
+        function updateBone(value) {
+            const bones = ['HEAD', 'NECK', 'CHEST', 'BODY', 'LEGS'];
+            document.getElementById('boneValue').textContent = bones[value - 1];
+            consoleLog(`🎯 AIM BONE set to ${bones[value - 1]}`, 'info');
+        }
+
+        // ===== ACTIVATE ALL =====
+        function activateAll() {
+            if(!isLoggedIn) {
+                showToast('⚠️ Login dulu!', 'warning');
+                return;
+            }
+
+            const allCards = document.querySelectorAll('.feature-card');
+            allCards.forEach(card => {
+                const featureName = card.getAttribute('onclick').match(/'([^']+)'/)[1];
+                if(!card.classList.contains('activated')) {
+                    card.classList.add('activated');
+                    card.querySelector('.status-badge').textContent = 'ON';
+                    activeFeatures[featureName] = true;
+                }
+            });
+
+            updateProgress();
+            consoleLog('⚡ ALL FEATURES ACTIVATED!', 'success');
+            
+            // Show success modal
+            document.getElementById('modalMessage').textContent = 
+                `Semua ${Object.keys(activeFeatures).length} fitur berhasil diaktifkan! Buka game FF Max dan nikmati!`;
+            document.getElementById('successModal').classList.add('active');
+            
+            showToast('⚡ Semua fitur diaktifkan!', 'success');
+        }
+
+        // ===== DEACTIVATE ALL =====
+        function deactivateAll() {
+            const allCards = document.querySelectorAll('.feature-card');
+            allCards.forEach(card => {
+                card.classList.remove('activated');
+                card.querySelector('.status-badge').textContent = 'OFF';
+            });
+            
+            activeFeatures = {};
+            updateProgress();
+            consoleLog('🔄 All features RESET', 'warning');
+            showToast('Semua fitur direset', 'warning');
+        }
+
+        // ===== MODAL =====
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        // ===== INITIAL SETUP =====
+        consoleLog('🔥 FF MAX PANEL PRO READY', 'success');
+        consoleLog('🛡️ Anti-Ban Module Loaded', 'success');
+        consoleLog('⚡ EL SHARK X SYSTEM ACTIVE', 'success');
+        consoleLog('👤 Created by: NASZX ❤', 'info');
+
+        // ===== KEYBOARD SHORTCUTS =====
+        document.addEventListener('keydown', function(e) {
+            if(e.ctrlKey && e.key === 'a') {
+                e.preventDefault();
+                activateAll();
+            }
+            if(e.ctrlKey && e.key === 'r') {
+                e.preventDefault();
+                deactivateAll();
+            }
+        });
+
+        // ===== PREVENT ACCIDENTAL CLOSE =====
+        window.addEventListener('beforeunload', function(e) {
+            if(Object.keys(activeFeatures).length > 0) {
+                e.preventDefault();
+                e.returnValue = 'Fitur masih aktif! Yakin mau keluar?';
+            }
+        });
+
+        console.log(`
+        ╔══════════════════════════════════════╗
+        ║  FF MAX PRO PANEL                  ║
+        ║  Created by: EL SHARK X (NASZX)    ║
+        ║  Version: 5.0 Ultimate             ║
+        ║  Status: READY                     ║
+        ╚══════════════════════════════════════╝
+        `);
+    </script>
+
+</body>
+</html>
